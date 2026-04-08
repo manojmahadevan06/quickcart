@@ -1,0 +1,15 @@
+body {
+  margin: 0;
+  font-family: Arial;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.product-card {
+  border: 1px solid #ddd;
+  padding: 10px;
+}
