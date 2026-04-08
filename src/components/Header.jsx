@@ -1,12 +1,25 @@
+import { Link } from 'react-router-dom';
 import '../styles/Header.css';
 
-function Header() {
+function Header({ searchTerm, onSearchChange }) {
+  const { getTotalItems } = useCart();
+
   return (
-    <header className="header">
-      <div className="header-container">
-        <h1 className="header-title">🛒 QuickCart</h1>
-        <p className="header-subtitle">Your one-stop shop for everything</p>
-      </div>
+    <header>
+      <Link to="/">QuickCart</Link>
+
+      <nav>
+        <Link to="/">Home</Link>
+        <Link to="/category/Electronics">Electronics</Link>
+        <Link to="/category/Home">Home</Link>
+        <Link to="/cart">Cart ({getTotalItems()})</Link>
+      </nav>
+
+      <input
+        placeholder="Search..."
+        value={searchTerm}
+        onChange={(e) => onSearchChange(e.target.value)}
+      />
     </header>
   );
 }
